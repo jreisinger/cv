@@ -4,13 +4,19 @@ package cv
 
 // Skills that never become obsolete.
 const (
-	ContinuousLearning = iota
-	ClearCommunication
-	ProblemSolving
-	SelfDiscipline
-	Simplicity
+	// Personal
+	Learning = iota
+	Thinking
+	Clarity
+	Discipline
 	Kindness
 	Humility
+	Honesty
+
+	// Design
+	Simplicity
+	Practicality
+	Elegance
 )
 
 // Skills that can change over time.
@@ -19,18 +25,17 @@ var (
 	Languages      = []string{"Go", "Bash"} // + English, Italian, Czech/Slovak
 )
 
-// Job allows me to provide for me and my family by applying skills to produce
-// some value.
+// Job provides for me and my family by applying skills to produce some value.
 type Job func(skills []string) (money float64, value any)
 
-// BackendEngineer builds and operates systems that are usually not used by end
-// users.
+// BackendEngineer builds systems that are not used directly by end users.
 type BackendEngineer Job
 
-// DevOpsEngineer improves development workflows through automation, processes
-// and tooling.
+// SecurityEngineer protects systems and data.
+type SecurityEngineer Job
+
+// DevOpsEngineer operates systems and/or improves development workflows
 type DevOpsEngineer Job
 
-// SecurityEngineer protects systems and data through hygiene, processes and
-// tooling.
-type SecurityEngineer Job
+// SysAdmin manages systems. It's an older version of DevOpsEngineer.
+type SysAdmin Job
